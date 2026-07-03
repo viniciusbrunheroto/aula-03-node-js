@@ -1,4 +1,4 @@
-import { PrismaGymsRepository } from '../../repositories/prisma/prisma-gyms-repository.js'
+import { PrismaGymsRepository } from '@/repositories/prisma/prisma-gyms-repository.js'
 import { CreateGymUseCase } from '../create-gym.js'
 
 

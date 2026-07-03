@@ -1,6 +1,6 @@
-import type { Gym } from '../../generated/prisma/client.js'
+import { Prisma, type Gym } from '../../generated/prisma/client.js'
 import type { GymCreateInput } from '../../generated/prisma/models.js'
-import { prisma } from '../../lib/prisma.js'
+import { prisma, schema } from '../../lib/prisma.js'
 import type { FindManyNearbyParams, GymsRepository } from '../gyms-repository.js'
 
 export class PrismaGymsRepository implements GymsRepository {
@@ -18,7 +18,7 @@ export class PrismaGymsRepository implements GymsRepository {
   async findManyNearby({latitude, longitude}: FindManyNearbyParams) {
 
     const gyms = await prisma.$queryRaw<Gym[]>`
-        SELECT * FROM gyms
+        SELECT * FROM ${Prisma.raw(`"${schema}"."gyms"`)}
         WHERE  ( 6371 * acos( cos( radians(${latitude}) ) * cos( radians( latitude ) ) * cos( radians( longitude ) - radians(${longitude}) ) + sin( radians(${latitude}) ) * sin( radians( latitude ) ) ) ) <= 10
     `
 

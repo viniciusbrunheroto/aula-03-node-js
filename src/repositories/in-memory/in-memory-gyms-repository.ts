@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
-import type { Gym } from '../../generated/prisma/client.js'
-import { Prisma } from '../../generated/prisma/client.js'
+
+import { Prisma, type Gym } from '../../generated/prisma/client.js'
 import type { FindManyNearbyParams, GymsRepository } from '../gyms-repository.js'
-import { getDistanceBetweenCoordinates } from '../../utils/get-distance-between-coordinates.js'
+import { getDistanceBetweenCoordinates } from '@/utils/get-distance-between-coordinates.js'
 
 export class InMemoryGymsRepository implements GymsRepository {
 

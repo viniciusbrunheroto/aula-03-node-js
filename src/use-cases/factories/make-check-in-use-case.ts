@@ -1,6 +1,6 @@
-import { PrismaCheckInsRepository } from '../../repositories/prisma/prisma-check-ins-repository.js'
-import { PrismaGymsRepository } from '../../repositories/prisma/prisma-gyms-repository.js'
+import { PrismaCheckInsRepository } from '@/repositories/prisma/prisma-check-ins-repository.js'
 import { CheckInUseCase } from '../check-in.js'
+import { PrismaGymsRepository } from '@/repositories/prisma/prisma-gyms-repository.js'
 
 
 export function makeCheckInUseCase () {

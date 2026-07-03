@@ -4,7 +4,9 @@ import { execSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 
 import type { Environment } from 'vitest/environments'
-import { prisma} from '../../src/lib/prisma.js'
+
+import { prisma } from '@/lib/prisma.js'
+
 
 
 
@@ -25,6 +27,7 @@ export default <Environment> {
   name: 'prisma',
   viteEnvironment: 'ssr',
   async setup() {
+
     const schema = randomUUID()
 
     const databaseUrl = generateDatabaseUrl(schema)
